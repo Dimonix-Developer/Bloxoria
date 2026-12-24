@@ -1,25 +1,34 @@
 # Bloxoria
 
-Bloxoria Classic Beta is an original, cross-platform social 3D game platform inspired by the clean, classic-era game-discovery experience.
+Bloxoria Classic Beta is an original cross-platform social 3D game platform.
 
-## Project status
-- Website: Coming Soon landing page.
-- Browser engine: Three.js + Rapier prototype in `play.html`.
-- App shell: installable PWA for supported browsers.
-- Asset service: Node.js API scaffold in `server/`; it must be deployed separately before uploads or accounts work.
+## Current repository contents
+- `index.html`: Coming Soon landing page.
+- `play.html`: optional browser-based 3D technology preview (not the native app).
+- `game_client/`: Godot 4 native 3D client project. This is the real app/game client, not a browser wrapper.
+- `server/`: Node.js HTTP + WebSocket game server and asset API.
+- `manifest.webmanifest` and `sw.js`: installable PWA shell for the landing page.
 
-## Run locally
-Open `index.html` through a local static server. For the 3D prototype, serve the repository over HTTP(S) and open `/play.html`.
+## Native game client
+Open `game_client/` in Godot 4.3+. The current prototype has a real 3D scene, a block avatar, keyboard movement, jumping, a third-person camera, and multiplayer room synchronization. Set the server URL in `game_client/scripts/main.gd` to your deployed `wss://` endpoint.
 
-## Asset API
-`cd server && npm install && npm start`
+## Multiplayer / asset server
+```bash
+cd server
+npm install
+npm start
+```
 
-The API stores uploaded assets locally in `server/uploads`. Configure `MAX_UPLOAD_MB` and `PORT`. Do not expose it publicly without HTTPS, authentication, rate limiting, malware scanning, and durable object storage.
+- Health: `GET /health`
+- List uploaded assets: `GET /api/assets`
+- Upload: `POST /api/assets` with multipart field `file`
+- WebSocket: `/ws?room=lobby&name=Player`
 
-## Technology
-- Three.js / WebGL for browser 3D
-- Rapier for physics
-- PWA for installable app experience
-- Node.js + Express for the separately hosted asset API
+For a remote deployment, set `ALLOWED_ORIGINS` to your website origin(s), `PORT` and `MAX_UPLOAD_MB`. See `server/.env.example`.
 
-All branding, code, UI, and 3D assets in this repository are original Bloxoria work.
+**Important:** this is an early development server. Before public launch, add account authentication, per-user permissions, upload scanning, moderation, persistent database/object storage, abuse/rate controls, TLS (`https://` / `wss://`), and operational monitoring. Do not treat the prototype server as production-ready.
+
+## Build targets
+Godot can export native packages for Android, Windows, Linux, macOS and iOS. Android/desktop export needs matching Godot export templates. iOS packaging requires macOS, Xcode and Apple signing. No signed APK/EXE/IPA binaries have been generated yet.
+
+All Bloxoria branding, code and original assets are independently created; Roblox proprietary code and assets are not included.
