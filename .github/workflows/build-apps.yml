@@ -17,7 +17,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Prepare output
-        run: mkdir -p game_client/builds
+        run: mkdir -p builds game_client/builds
       - name: Install Godot export templates
         run: |
           apt-get update
@@ -32,15 +32,15 @@ jobs:
       - name: Validate Godot project
         run: godot --headless --path game_client --editor --quit
       - name: Export Windows EXE
-        run: godot --headless --path game_client --export-release "Windows Desktop" builds/Bloxoria.exe
+        run: godot --headless --path game_client --export-release "Windows Desktop" "$GITHUB_WORKSPACE/builds/Bloxoria.exe"
       - name: Export Android APK
-        run: godot --headless --path game_client --export-debug Android builds/Bloxoria.apk
+        run: godot --headless --path game_client --export-debug Android "$GITHUB_WORKSPACE/builds/Bloxoria.apk"
       - name: Upload APK and EXE
         uses: actions/upload-artifact@v4
         with:
           name: Bloxoria-Android-Windows
           path: |
-            game_client/builds/Bloxoria.apk
-            game_client/builds/Bloxoria.exe
+            builds/Bloxoria.apk
+            builds/Bloxoria.exe
           if-no-files-found: error
           retention-days: 30
