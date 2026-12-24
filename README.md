@@ -9,6 +9,16 @@ Bloxoria Classic Beta is an original cross-platform social 3D game platform.
 - `server/`: Node.js HTTP + WebSocket game server and asset API.
 - `manifest.webmanifest` and `sw.js`: installable PWA shell for the landing page.
 
+## Publish the website (one-time GitHub setting)
+
+The repository includes an automatic GitHub Pages deployment workflow. GitHub requires the repository owner to enable Pages once:
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Save. Then open **Actions → Deploy Bloxoria Pages** and rerun the latest workflow (or push another commit).
+
+After that, every push to `main` publishes the website automatically. The deployment workflow cannot enable the repository setting itself when its GitHub token lacks repository administration permission.
+
 ## Native game client
 Open `game_client/` in Godot 4.3+. The current prototype has a real 3D scene, a block avatar, keyboard movement, jumping, a third-person camera, and multiplayer room synchronization. Set the server URL in `game_client/scripts/main.gd` to your deployed `wss://` endpoint.
 
