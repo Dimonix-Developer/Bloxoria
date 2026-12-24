@@ -60,6 +60,13 @@ jobs:
         run: godot --headless --path game_client --editor --quit
       - name: Export Windows EXE
         run: godot --headless --path game_client --export-release "Windows Desktop" "$GITHUB_WORKSPACE/builds/Bloxoria.exe"
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bloxoria-Windows-EXE
+          path: builds/Bloxoria.exe
+          if-no-files-found: error
+          retention-days: 30
       - name: Export Android APK
         run: |
           export PATH="$JAVA_HOME/bin:$PATH"
@@ -77,12 +84,10 @@ jobs:
           echo "=== Android SDK packages ==="
           ls -ld "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0" "$ANDROID_HOME/platform-tools"
           godot --headless --verbose --path game_client --export-debug Android "$GITHUB_WORKSPACE/builds/Bloxoria.apk"
-      - name: Upload APK and EXE
+      - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: Bloxoria-Android-Windows
-          path: |
-            builds/Bloxoria.apk
-            builds/Bloxoria.exe
+          name: Bloxoria-Android-APK
+          path: builds/Bloxoria.apk
           if-no-files-found: error
           retention-days: 30
