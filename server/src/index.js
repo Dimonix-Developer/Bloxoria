@@ -1,0 +1,12 @@
+const express=require('express');const cors=require('cors');const helmet=require('helmet');const multer=require('multer');const path=require('path');const fs=require('fs');const crypto=require('crypto');
+const app=express();const PORT=process.env.PORT||3000;const MAX_MB=Number(process.env.MAX_UPLOAD_MB||20);const UPLOADS=path.join(__dirname,'..','uploads');fs.mkdirSync(UPLOADS,{recursive:true});
+app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'}}));app.use(cors({origin:(process.env.ALLOWED_ORIGINS||'http://localhost:5500,http://127.0.0.1:5500').split(',')}));app.use(express.json({limit:'256kb'}));
+const allowed=new Set(['image/png','image/jpeg','image/webp','image/gif','model/gltf-binary','model/gltf+json','application/octet-stream']);
+const storage=multer.diskStorage({destination:UPLOADS,filename:(req,file,cb)=>cb(null,crypto.randomUUID()+path.extname(file.originalname).toLowerCase().slice(0,10))});
+const upload=multer({storage,limits:{fileSize:MAX_MB*1024*1024,files:1},fileFilter:(req,file,cb)=>cb(null,allowed.has(file.mimetype))});
+app.get('/health',(req,res)=>res.json({ok:true,service:'Bloxoria Asset API',version:'0.1.0'}));
+app.get('/api/assets',(req,res)=>{const items=fs.readdirSync(UPLOADS).filter(n=>!n.startsWith('.')).map(name=>({id:name,name,url:'/uploads/'+encodeURIComponent(name)}));res.json({items})});
+app.post('/api/assets',upload.single('file'),(req,res)=>{if(!req.file)return res.status(400).json({error:'Upload one supported image or 3D model file.'});res.status(201).json({id:req.file.filename,name:path.basename(req.file.originalname),mimeType:req.file.mimetype,size:req.file.size,url:'/uploads/'+encodeURIComponent(req.file.filename)})});
+app.use('/uploads',express.static(UPLOADS,{fallthrough:false,index:false,dotfiles:'deny'}));
+app.use((err,req,res,next)=>{if(err instanceof multer.MulterError)return res.status(413).json({error:err.message});if(err)return res.status(400).json({error:'Request could not be processed.'});next()});
+app.listen(PORT,'0.0.0.0',()=>console.log('Bloxoria Asset API listening on '+PORT));
