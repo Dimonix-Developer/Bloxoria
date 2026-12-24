@@ -17,7 +17,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Prepare output
-        run: mkdir -p builds
+        run: mkdir -p game_client/builds
       - name: Install Godot export templates
         run: |
           apt-get update
@@ -40,7 +40,7 @@ jobs:
         with:
           name: Bloxoria-Android-Windows
           path: |
-            builds/Bloxoria.apk
-            builds/Bloxoria.exe
+            game_client/builds/Bloxoria.apk
+            game_client/builds/Bloxoria.exe
           if-no-files-found: error
           retention-days: 30
