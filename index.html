@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff"><meta name="description" content="Bloxoria — worlds are loading. Coming soon.">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./assets/bloxoria.svg" type="image/svg+xml">
+  <title>Bloxoria — Coming Soon</title>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">B</span><span>Bloxoria</span></a><nav><a href="#about">О проекте</a><a href="./play.html">3D Playground</a><button class="menu-button" id="installButton" hidden>Установить</button></nav></header>
+  <main class="hero" id="about">
+    <div class="hero-copy"><div class="eyebrow"><span class="dot"></span> CLASSIC BETA · IN DEVELOPMENT</div>
+      <h1>Твой следующий<br><span>виртуальный мир.</span></h1>
+      <p class="lead">Создавай персонажей, исследуй миры и играй вместе. Bloxoria уже готовится к запуску.</p>
+      <div class="actions"><a class="play-button" href="./play.html">▶ Открыть 3D Playground</a><a class="secondary-button" href="#coming">Узнать о запуске</a></div>
+      <p class="small-note">Независимый проект. Скоро будет доступен на разных устройствах.</p>
+    </div>
+    <div class="hero-art" aria-label="Иллюстрация блочного персонажа">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="avatar"><div class="avatar-head"><span></span><i></i></div><div class="avatar-body"></div><div class="avatar-arm left"></div><div class="avatar-arm right"></div><div class="avatar-leg left"></div><div class="avatar-leg right"></div></div>
+      <div class="float-card card-top">✦ CREATE</div><div class="float-card card-bottom">◈ EXPLORE</div>
+    </div>
+  </main>
+  <section class="coming" id="coming"><div class="coming-inner"><div><div class="eyebrow">BLOXORIA CLASSIC</div><h2>COMING SOON<span>.</span></h2><p>Мы строим платформу — от браузерного 3D-движка до собственных игровых миров.</p></div><a class="dark-button" href="./play.html">Попробовать прототип <span>↗</span></a></div></section>
+  <section class="features"><article><b>01 / PLAY</b><h3>Играй в браузере</h3><p>Запускай интерактивные 3D-миры без отдельного плагина.</p></article><article><b>02 / CREATE</b><h3>Создавай персонажей</h3><p>Блочные аватары, анимации и собственные игровые объекты.</p></article><article><b>03 / CONNECT</b><h3>Играй вместе</h3><p>Мультиплеер и голосовое общение — в планах следующих версий.</p></article></section>
+  <footer><a class="brand" href="./"><span class="brand-mark">B</span><span>Bloxoria</span></a><span>© 2026 Bloxoria · Classic Beta</span><span>Independent project</span></footer>
+  <script>let installPrompt;const installButton=document.querySelector('#installButton');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.hidden=false});installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body></html>
