@@ -52,6 +52,9 @@ jobs:
           [resource]
           export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
           export/android/android_sdk_path = "/usr/lib/android-sdk"
+          export/android/debug_keystore = "/github/home/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
           EOF
       - name: Validate Godot project
         run: godot --headless --path game_client --editor --quit
@@ -61,8 +64,13 @@ jobs:
         run: |
           export PATH="$JAVA_HOME/bin:$PATH"
           test -f "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH"
+          test -x "$JAVA_HOME/bin/java"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
+          cat "$HOME/.config/godot/editor_settings-4.tres"
           java -version
-          godot --headless --path game_client --export-debug Android "$GITHUB_WORKSPACE/builds/Bloxoria.apk"
+          godot --headless --path game_client --editor --quit
+          godot --headless --verbose --path game_client --export-debug Android "$GITHUB_WORKSPACE/builds/Bloxoria.apk"
       - name: Upload APK and EXE
         uses: actions/upload-artifact@v4
         with:
